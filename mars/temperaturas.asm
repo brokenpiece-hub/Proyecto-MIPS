@@ -16,7 +16,8 @@
     medicionesNormales: .word 0         # int medicionesNormales = 0
 
     # Textos para consola
-    msg_pedir:      .asciiz "Ingrese la medicion: "
+    msg_pedir:      .asciiz "Ingrese la medicion "
+    msg_de:         .asciiz " de 6: "
     msg_prom:       .asciiz "\nTemperatura promedio = "
     msg_alerta:     .asciiz "\nMediciones con alerta de calor (>= 28 C): "
     msg_normal:     .asciiz "\nMediciones normales (< 28 C): "
@@ -38,6 +39,15 @@ loop_lectura:
     li   $v0, 4
     syscall
 
+    # printf("%d", i + 1)
+    addi $a0, $s0, 1
+    li   $v0, 1
+    syscall
+
+    # printf(" de 6: ")
+    la   $a0, msg_de
+    li   $v0, 4
+    syscall
 
     # scanf("%d", &temperaturas[i])
     li   $v0, 5                         # Codigo syscall 5: leer entero
