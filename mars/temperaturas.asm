@@ -107,10 +107,11 @@ fin_lectura:
 # ==============================================================================
 analizarclima:
     # Reservar espacio en el stack y guardar registros
-    addi $sp, $sp, -12
-    sw   $s0, 0($sp)                    # Guardamos $s0 (indice i)
-    sw   $s1, 4($sp)                    # Guardamos $s1 (sumaTemperaturas)
-    sw   $s2, 8($sp)                   # Guardamos $s2 (limite 6)
+    addi $sp, $sp, -16
+    sw   $ra, 0($sp)                    # Guardamos $ra (direccion de retorno)
+    sw   $s0, 4($sp)                    # Guardamos $s0 (indice i)
+    sw   $s1, 8($sp)                    # Guardamos $s1 (sumaTemperaturas)
+    sw   $s2, 12($sp)                   # Guardamos $s2 (limite 6)
 
     addi $s0, $zero, 0                  # i = 0
     addi $s1, $zero, 0                  # sumaTemperaturas = 0
@@ -155,9 +156,10 @@ fin_analisis:
     mflo $v0                            # Mueve el cociente entero al registro de retorno
 
     # Restaurar registros desde el stack
-    lw   $s0, 0($sp)
-    lw   $s1, 4($sp)
-    lw   $s2, 8($sp)
-    addi $sp, $sp, 12
+    lw   $ra, 0($sp)
+    lw   $s0, 4($sp)
+    lw   $s1, 8($sp)
+    lw   $s2, 12($sp)
+    addi $sp, $sp, 16
 
     jr   $ra                            # Retornar a main
