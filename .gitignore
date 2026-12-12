@@ -1,0 +1,17 @@
+# Binarios compilados
+*.exe
+*.o
+*.obj
+
+# Salidas temporales de MARS / VS Code
+mars/mars_err.txt
+mars/mars_out.txt
+
+# Emulador MARS (cada integrante lo descarga, ver README)
+mars/MARS4_5.jar
+
+# Material del curso (no forma parte del trabajo propio)
+*.docx
+*.ppt
+mars/*.pdf
+mars/*.pptx

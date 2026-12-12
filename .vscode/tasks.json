@@ -1,0 +1,48 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Compilar monitor.c",
+      "type": "shell",
+      "command": "gcc",
+      "args": [
+        "-Wall",
+        "-Wextra",
+        "-g",
+        "monitor.c",
+        "-o",
+        "monitor.exe"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": ["$gcc"],
+      "detail": "Compila monitor.c con GCC y genera monitor.exe"
+    },
+    {
+      "label": "Compilar y ejecutar",
+      "type": "shell",
+      "command": "${workspaceFolder}\\monitor.exe",
+      "dependsOn": "Compilar monitor.c",
+      "group": "test",
+      "problemMatcher": [],
+      "detail": "Compila y luego ejecuta monitor.exe en la terminal integrada"
+    },
+    {
+      "label": "Abrir MARS",
+      "type": "shell",
+      "command": "${workspaceFolder}\\mars\\MARS.bat",
+      "problemMatcher": [],
+      "detail": "Abre el simulador MARS 4.5"
+    },
+    {
+      "label": "Ejecutar temperaturas.asm en MARS (consola)",
+      "type": "shell",
+      "command": "java",
+      "args": ["-jar", "${workspaceFolder}\\mars\\MARS4_5.jar", "nc", "${workspaceFolder}\\mars\\temperaturas.asm"],
+      "problemMatcher": [],
+      "detail": "Ensambla y simula temperaturas.asm en modo consola (ingresa una temperatura por linea)"
+    }
+  ]
+}
