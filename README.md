@@ -82,6 +82,9 @@ Ambas implementaciones entregan los mismos resultados en todos los casos.
 | `div`, `mflo` | ALU, registros HI/LO |
 | `syscall` | Registros `$v0`/`$a0`, entrada/salida del simulador |
 
+El detalle completo (componentes, rutas y senales de control) esta en
+[`docs/mapeo-datapath.md`](docs/mapeo-datapath.md).
+
 ## Integrantes
 
 - Bastian Gonzalez
