@@ -84,5 +84,5 @@ Ambas implementaciones entregan los mismos resultados en todos los casos.
 
 ## Integrantes
 
-- (completar)
-- (completar)
+- Bastian Gonzalez
+- Alonso Santibañez
